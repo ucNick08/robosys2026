@@ -16,7 +16,7 @@ $ chmod +x text_find
 ## 使い方
 - 標準入力に調べたいテキストを渡し、引数で調べる内容を指定します。
  
-  引数は3種類。
+引数は3種類。
 
 - 行数統計：lines
 ```
@@ -36,7 +36,7 @@ $ printf 'Hello 123\n' | ./text_find kinds
 小英字	4
 その他	0
 ```
-- ファイルに渡す場合
+- ファイルを渡す場合
 ```
 $ ./text_find kinds < sample.text
 数字    0
@@ -60,7 +60,7 @@ OK
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
 - "sample.text"の内容はL. Frank Baum『The Wonderful Wizard of Oz』の第1章の原文です。
 - 出典: https://tadokubase.com/read/the-wonderful-wizard-of-oz
-- この作品は著作権保護の保護期間が終了しています。
+- この作品は著作権の保護期間が終了しています。
 - © 2026 Chikato Onodera
 
 
