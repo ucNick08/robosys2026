@@ -3,7 +3,11 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 import sys
+import unicodedata
 
+KINDS = ["ひらがな", "カタカナ", "漢字", "ハングル",
+         "ラテン大文字", "ラテン小文字",
+         "キリル大文字", "キリル小文字", "数字", "その他"]
 
 def count_lines(text):
     return len(text.splitlines())
@@ -16,23 +20,35 @@ def count_chars(text):
             n += 1
     return n
 
-def count_text(num):
-    uni=ord(num)
-    if 0x0030 <= uni <= 0x0039:
-      return "数字"
-    if 0x0041 <= uni <= 0x005A:
-      return "大英字"
-    if 0x0061 <= uni <= 0x007A:
-      return "小英字"
-   # if 0x0041 <= uni <= 0x005A or 0x0061 <= uni <= 0x007A:
-     # return "英字"
+def kinds_count_text(ch):
+    if unicodedata.category(ch) == "Nd":
+        return "数字"
+    name = unicodedata.name(ch, "")
+    if "KATAKANA" in name:
+        return "カタカナ"
+    if "HIRAGANA" in name:
+        return "ひらがな"
+    if name.startswith(("CJK UNIFIED IDEOGRAPH", "CJK COMPATIBILITY IDEOGRAPH")):
+        return "漢字"
+    if name.startswith("HANGUL"):
+        return "ハングル"
+    if name.startswith("LATIN"):
+        if ch.isupper():
+            return "ラテン大文字"
+        return "ラテン小文字"
+    if name.startswith("CYRILLIC"):
+        if ch.isupper():
+            return "キリル大文字"
+        return "キリル小文字"
     return "その他"
 
-def count_word(text):
-    counts={"数字":0,"大英字":0,"小英字":0,"その他":0}
-    for num in text:
-        if not num.isspace():
-            counts[count_text(num)] += 1
+def kinds_count_word(text):
+    counts={}
+    for name in KINDS:
+        counts[name] = 0
+    for ch in text:
+        if not ch.isspace():
+            counts[kinds_count_text(ch)] += 1
     return counts
 
 def main():
@@ -47,7 +63,7 @@ def main():
     elif stat == "chars":
         print(count_chars(text))
     elif stat == "kinds":
-        for name, num in count_word(text).items():
+        for name, num in kinds_count_word(text).items():
             print(f"{name}\t{num}")
     else:
         print(f"不明な統計です: {stat}", file=sys.stderr)
