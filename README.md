@@ -5,7 +5,6 @@
 
 - text_findは、引き渡した文章もしくはテキストファイルの統計を調べることができるプログラムです。
 - 何の統計を調べたいかはユーザー側が指定できます。
-- 現在は英語ファイル・文章のみの対応をしていますが、将来的に日本語・中国語・韓国語・ラテン語・ドイツ語の対応をする予定です。
 
 ## インストール
 ```
@@ -38,7 +37,7 @@ $ printf 'Hello 123\n' | ./text_find kinds
 ```
 - ファイルに渡す場合
 ```
-$./text_find kinds < sample.text
+$ ./text_find kinds < sample.text
 数字    0
 大英字  97
 小英字  4547
@@ -59,9 +58,9 @@ OK
 ## 著作権とLICENSE
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
 - sample.textの内容は下記サイトのチャプター1の内容を引用したものです。
-```
-[https://tadokubase.com/read](https://tadokubase.com/read/the-wonderful-wizard-of-oz)
-```
+
+- https://tadokubase.com/read/the-wonderful-wizard-of-oz
+
 - © 2026 Chikato Onodera
 
 
