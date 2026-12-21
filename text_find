@@ -53,7 +53,7 @@ def kinds_count_word(text):
 
 def main():
     if len(sys.argv) < 2:
-        print("使い方: textstat lines|chars|kinds [N]", file=sys.stderr)
+        print("使い方: text_find lines|chars|kinds [N]", file=sys.stderr)
         sys.exit(1)
     stat = sys.argv[1]
     text = sys.stdin.read()
