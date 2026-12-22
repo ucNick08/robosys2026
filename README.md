@@ -28,7 +28,7 @@ $ printf 'Hello 123\n' | ./text_find lines
 $ printf 'Hello 123\n' | ./text_find chars
 8
 ```
-- 文字のおおまかな種類統計：kinds
+- 文字のおおまかな種類統計（空白と改行は数えません）：kinds
 ```
 $ printf 'こんにちは Hello Привет 한국어 你好\n' | ./text_find kinds
 ひらがな        5
