@@ -84,7 +84,7 @@ OK
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
 - "sample.text"の内容はL. Frank Baum『The Wonderful Wizard of Oz』の第1章の原文です。
 - 出典: https://tadokubase.com/read/the-wonderful-wizard-of-oz
- -- この作品は著作権の保護期間が終了しています。
+   - この作品は著作権の保護期間が終了しています。
 - © 2026 Chikato Onodera
 
 
