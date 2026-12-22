@@ -21,12 +21,12 @@ $ chmod +x text_find
 $ printf 'Hello 123\n' | ./text_find lines
 1
 ```
-   - 全体の文字数統計：chars
+    - 全体の文字数統計：chars
 ```
 $ printf 'Hello 123\n' | ./text_find chars
 8
 ```
-   - 文字のおおまかな種類統計（空白と改行は数えません）：kinds
+    - 文字のおおまかな種類統計（空白と改行は数えません）：kinds
 ```
 $ printf 'こんにちは Hello Привет 한국어 你好\n' | ./text_find kinds
 ひらがな        5
