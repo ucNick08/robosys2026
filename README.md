@@ -16,7 +16,7 @@ $ chmod +x text_find
 ## 使い方
 - 標準入力に調べたいテキストを渡し、引数で調べる内容を指定します。
  
-  - 行数統計：lines
+ - 行数統計：lines
 ```
 $ printf 'Hello 123\n' | ./text_find lines
 1
