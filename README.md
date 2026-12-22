@@ -16,17 +16,17 @@ $ chmod +x text_find
 ## 使い方
 - 標準入力に調べたいテキストを渡し、引数で調べる内容を指定します。
  
-   - 行数統計：lines
+  - 行数統計：lines
 ```
 $ printf 'Hello 123\n' | ./text_find lines
 1
 ```
-    - 全体の文字数統計：chars
+  - 全体の文字数統計：chars
 ```
 $ printf 'Hello 123\n' | ./text_find chars
 8
 ```
-    - 文字のおおまかな種類統計（空白と改行は数えません）：kinds
+  - 文字のおおまかな種類統計（空白と改行は数えません）：kinds
 ```
 $ printf 'こんにちは Hello Привет 한국어 你好\n' | ./text_find kinds
 ひらがな        5
